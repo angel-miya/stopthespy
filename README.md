@@ -1,4 +1,4 @@
-# Read Me Maybe? (pun intended)
+# Read Me Maybe (pun intended)
 Uhh its my school project for HON 1100 (Writing Rhetorically) its a translation of an actual (crappy) essay I wrote; then turned it into a blog OMG MY CODE SKILLS FINALLY USEFUL!!
 
 # Extra Information
