@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Your School Laptop Is Watching You</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0d1117;
+            --card: #161b22;
+            --card2: #1c232d;
+            --line: #2a323d;
+            --tx: #e6edf3;
+            --mut: #8b96a5;
+            --acc: #ff5d5d;
+            --acc2: #58a6ff;
+            --ok: #3fb950;
+            --r: 18px;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--tx);
+            font: 17px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+        }
+
+        a {
+            color: var(--acc2)
+        }
+
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 18px
+        }
+
+        nav {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 5;
+            background: rgba(13, 17, 23, .88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        nav .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 56px
+        }
+
+        .logo {
+            font-weight: 800;
+            letter-spacing: -.02em
+        }
+
+        .logo b {
+            color: var(--acc)
+        }
+
+        nav span {
+            color: var(--mut);
+            font-size: 14px
+        }
+
+        .ad {
+            position: relative;
+            border-radius: var(--r);
+            padding: 20px 22px;
+            margin: 26px 0;
+            border: 1px dashed #6b5b2a;
+            background: linear-gradient(135deg, #2a2410, #1d1a0d);
+            text-align: center
+        }
+
+        .ad small {
+            position: absolute;
+            top: 10px;
+            left: 18px;
+            font-size: 11px;
+            color: #b9a65a;
+            letter-spacing: .08em
+        }
+
+        .ad .x {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            background: none;
+            border: 0;
+            color: #b9a65a;
+            font-size: 18px;
+            cursor: pointer
+        }
+
+        .ad h3 {
+            margin: 10px 0 6px;
+            font-size: 20px;
+            line-height: 1.3;
+            color: #ffe9a0
+        }
+
+        .ad p {
+            margin: 0 0 12px;
+            color: #d8cfa5;
+            font-size: 15px
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffcf33;
+            color: #1a1500;
+            font-weight: 800;
+            padding: 10px 22px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 15px
+        }
+
+        .ad .fine {
+            display: block;
+            margin-top: 10px;
+            font-size: 11px;
+            color: #8d8350
+        }
+
+        .ad.red {
+            border-color: #6e2b2b;
+            background: linear-gradient(135deg, #2c1212, #1d0e0e)
+        }
+
+        .ad.red h3 {
+            color: #ff9d9d
+        }
+
+        .ad.red p {
+            color: #d9a9a9
+        }
+
+        .ad.red small,
+        .ad.red .x {
+            color: #c77
+        }
+
+        .ad.red .btn {
+            background: var(--acc);
+            color: #fff
+        }
+
+        .ad.red .fine {
+            color: #8a5555
+        }
+
+        .ad.blue {
+            border-color: #2b4a6e;
+            background: linear-gradient(135deg, #10202e, #0d1620)
+        }
+
+        .ad.blue h3 {
+            color: #9fd0ff
+        }
+
+        .ad.blue p {
+            color: #a9c3d9
+        }
+
+        .ad.blue small,
+        .ad.blue .x {
+            color: #7aa
+        }
+
+        .ad.blue .btn {
+            background: var(--acc2);
+            color: #04121f
+        }
+
+        .ad.blue .fine {
+            color: #557
+        }
+
+        .tag {
+            display: inline-block;
+            background: #3a1717;
+            color: #ff9d9d;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            padding: 4px 12px;
+            border-radius: 999px
+        }
+
+        h1 {
+            font-size: clamp(32px, 6vw, 50px);
+            line-height: 1.1;
+            letter-spacing: -.03em;
+            margin: 14px 0 10px
+        }
+
+        h1 em {
+            color: var(--acc);
+            font-style: normal
+        }
+
+        h2 {
+            font-size: 27px;
+            letter-spacing: -.02em;
+            margin: 46px 0 8px
+        }
+
+        .by {
+            color: var(--mut);
+            font-size: 14px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 22px
+        }
+
+        .av {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--acc), #a33);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 14px;
+            color: #fff;
+            flex: none
+        }
+
+        .lead {
+            font-size: 20px;
+            color: #c9d3de
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 20px 22px;
+            margin: 18px 0
+        }
+
+        .src {
+            font-size: 13px;
+            color: var(--mut);
+            margin-bottom: 6px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .pill {
+            background: var(--card2);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 12px
+        }
+
+        blockquote {
+            margin: 6px 0 0;
+            padding: 2px 0 2px 16px;
+            border-left: 3px solid var(--acc);
+            font-size: 18px;
+            color: #dfe7ef
+        }
+
+        .tw {
+            background: #000;
+            border: 1px solid #2f3336;
+            border-radius: var(--r);
+            padding: 14px 16px;
+            margin: 12px 0
+        }
+
+        .tw .h {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .tw .n {
+            font-weight: 700;
+            font-size: 15px;
+            line-height: 1.2
+        }
+
+        .tw .u {
+            color: #71767b;
+            font-size: 14px
+        }
+
+        .tw p {
+            margin: 8px 0 10px;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #e7e9ea
+        }
+
+        .tw .m {
+            color: #71767b;
+            font-size: 13px;
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap
+        }
+
+        .tw .t {
+            color: #71767b;
+            font-size: 13px;
+            margin-bottom: 8px
+        }
+
+        .ck {
+            color: #1d9bf0;
+            font-size: 13px
+        }
+
+        .news a.card {
+            display: block;
+            text-decoration: none;
+            color: inherit
+        }
+
+        .news a.card:hover {
+            border-color: var(--acc2)
+        }
+
+        .news b {
+            display: block;
+            color: var(--tx);
+            margin: 2px 0 4px;
+            line-height: 1.35
+        }
+
+        .news p {
+            margin: 0;
+            color: #b4bfcc;
+            font-size: 15px;
+            line-height: 1.55
+        }
+
+        ul.spec {
+            padding-left: 0;
+            list-style: none
+        }
+
+        ul.spec li {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 10px 16px;
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 15px
+        }
+
+        ul.spec li span {
+            color: var(--mut);
+            text-align: right
+        }
+
+        .fix {
+            background: linear-gradient(135deg, #0f2417, #0d1a12);
+            border: 1px solid #1f4a2c;
+            border-radius: var(--r);
+            padding: 22px 24px;
+            margin: 18px 0
+        }
+
+        .fix h3 {
+            margin: 0 0 6px;
+            color: #7ee79a;
+            font-size: 19px
+        }
+
+        .fix p {
+            margin: 0
+        }
+
+        .big {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.3;
+            text-align: center;
+            margin: 36px 0;
+            letter-spacing: -.02em
+        }
+
+        .big em {
+            color: var(--ok);
+            font-style: normal
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            margin-top: 60px;
+            padding: 30px 0 50px;
+            color: var(--mut);
+            font-size: 14px
+        }
+
+        footer h4 {
+            color: var(--tx);
+            margin: 0 0 8px
+        }
+
+        footer p {
+            margin: 6px 0 0;
+            padding-left: 1.5em;
+            text-indent: -1.5em
+        }
+
+        .disc {
+            margin-top: 22px;
+            background: var(--card);
+            border-radius: 14px;
+            padding: 12px 16px
+        }
+
+        .povbtn {
+            background: var(--acc);
+            color: #fff;
+            border: 0;
+            border-radius: 999px;
+            padding: 7px 14px;
+            font: 700 13px system-ui, sans-serif;
+            cursor: pointer
+        }
+
+        .povbtn:hover {
+            filter: brightness(1.12)
+        }
+
+        button.btn {
+            border: 0;
+            cursor: pointer;
+            font-family: inherit
+        }
+
+        @media(max-width:560px) {
+            nav span {
+                display: none
+            }
+        }
+
+        .rail {
+            display: none;
+            position: fixed;
+            top: 82px;
+            width: 172px;
+            flex-direction: column;
+            gap: 14px;
+            z-index: 2
+        }
+
+        .rail.l {
+            left: calc(50% - 570px)
+        }
+
+        .rail.r {
+            left: calc(50% + 398px)
+        }
+
+        .rail .ad {
+            margin: 0;
+            padding: 24px 12px 14px
+        }
+
+        .rail .ad h3 {
+            font-size: 15px;
+            margin: 6px 0
+        }
+
+        .rail .ad p {
+            font-size: 13px;
+            margin: 0 0 10px
+        }
+
+        .rail .btn {
+            padding: 8px 14px;
+            font-size: 13px
+        }
+
+        @media(min-width:1200px) {
+            .rail {
+                display: flex
+            }
+        }
+
+        #sim {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(5, 8, 12, .95);
+            overflow: auto;
+            padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom))
+        }
+
+        #sim[hidden] {
+            display: none
+        }
+
+        .simbox {
+            max-width: 920px;
+            margin: 0 auto;
+            background: #0b0f14;
+            border: 1px solid #2b3440;
+            border-radius: var(--r);
+            padding: 16px;
+            font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace
+        }
+
+        .simtop {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .simtop b {
+            font-size: 16px
+        }
+
+        .simtop button {
+            margin-left: auto;
+            background: var(--card2);
+            color: var(--tx);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 6px 14px;
+            cursor: pointer;
+            font: inherit
+        }
+
+        .live {
+            color: var(--acc);
+            animation: bl 1.2s infinite
+        }
+
+        @keyframes bl {
+            50% {
+                opacity: .3
+            }
+        }
+
+        .simnote {
+            color: var(--mut);
+            font-size: 12px;
+            margin: 8px 0 12px
+        }
+
+        .sg {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        @media(max-width:700px) {
+            .sg {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .pane {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 12px;
+            min-height: 150px
+        }
+
+        .pane h5 {
+            margin: 0 0 6px;
+            font-size: 12px;
+            color: var(--mut);
+            letter-spacing: .06em;
+            text-transform: uppercase
+        }
+
+        .screen {
+            background: #fff;
+            color: #222;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 8px
+        }
+
+        .screen .bar {
+            background: #eee;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 8px
+        }
+
+        .screen input {
+            width: 100%;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            padding: 8px;
+            font: inherit;
+            color: #111;
+            background: #fff
+        }
+
+        .feed {
+            position: relative;
+            height: 130px;
+            border-radius: 10px;
+            background: #05080b;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            color: #445
+        }
+
+        .feed.on {
+            background: radial-gradient(circle at 50% 60%, #26323a, #080b0e)
+        }
+
+        .sil {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #3a4a55;
+            box-shadow: 0 60px 0 18px #3a4a55;
+            opacity: 0;
+            transition: opacity .8s;
+            margin-top: -40px
+        }
+
+        .feed.on .sil {
+            opacity: .9
+        }
+
+        .rec {
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            color: var(--acc);
+            font-size: 12px;
+            opacity: 0
+        }
+
+        .feed.on .rec {
+            opacity: 1;
+            animation: bl 1s infinite
+        }
+
+        #klog {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+            color: #7ee79a;
+            min-height: 80px
+        }
+
+        #alog {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-size: 13px
+        }
+
+        #alog li {
+            border-bottom: 1px solid var(--line);
+            padding: 5px 0
+        }
+
+        #alog li.w {
+            color: #ffb86b
+        }
+
+        #reveal {
+            display: none;
+            margin-top: 14px;
+            background: #1a1d12;
+            border: 1px solid #5a5528;
+            border-radius: 14px;
+            padding: 14px;
+            color: #efe6b0
+        }
+
+        #reveal p {
+            margin: 0 0 8px
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="wrap">
+            <div class="logo">Tech<b>Rants</b>.</div><span>School Tech · Opinion</span>
+        </div>
+    </nav>
+    <aside class="rail l" aria-hidden="true">
+        <div class="ad blue"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
+            <h3>Chromebook slow? 🐏</h3>
+            <p><b>DOWNLOAD MORE RAM™</b>. 100% free. 100% totally safe*.</p><a class="btn" href="#evidence">Download
+                64GB</a><span class="fine">*Trust me bro.</span>
+        </div>
+        <div class="ad red"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
+            <h3>Can’t see their screen? FIX THAT.</h3>
+            <p>Live view. Open tabs. <b>Zero warning.</b></p><a class="btn" href="https://www.goguardian.com">See everything</a>
+        </div>
+    </aside>
+    <aside class="rail r" aria-hidden="true">
+        <div class="ad"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
+            <h3>Found a loophole? Block the WHOLE internet! 🚫</h3>
+            <p>Strict parent energy, now for schools.</p><a class="btn" href="#fix">Block it all</a><span
+                class="fine">Sneaky kids not included.</span>
+        </div>
+        <div class="ad blue"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
+            <h3>Windows 98 called.</h3>
+            <p>It wants its speed back. Meet the new <b>Chromebook 4GB</b>.</p><a class="btn" href="#fix">Downgrade
+                now</a>
+        </div>
+    </aside>
+    <main class="wrap">
+
+        <div class="ad"><small>AD</small><button class="x" aria-label="Close ad"
+                onclick="this.closest('.ad').remove()">×</button>
+            <h3>Hey schools! Want a cheap, crappy laptop that teaches ZERO tech literacy and spies on students?? 👀</h3>
+            <p>Our Managed Chromebook™ bundle: 4GB RAM, one-and-a-half Chrome tabs, and a very curious admin dashboard.
+            </p>
+            <a class="btn" href="#evidence">CLICK HERE → Order 5,000 today</a>
+            <span class="fine">*Privacy sold separately. Actually, not sold at all.</span>
+        </div>
+
+        <header>
+            <span class="tag">OPINION · SCHOOL TECH</span>
+            <h1>Your School Laptop Is <em>Watching</em> You</h1>
+            <p class="lead">Why managed Chromebooks suck at their job, and why “for security purposes” should make you
+                nervous.</p>
+            <div class="by">
+                <div class="av">A</div>
+                <div><b style="color:var(--tx)">Angel Astorga</b><br>HON 1100 · about 6 min read? idfk
+                </div>
+            </div>
+        </header>
+
+        <p>You’re about to read how I trash talk a computer everyone hates. Btw... my first computer was a Chromebook, and <i>that’s exactly why</i>
+            they suck.</p>
+        <p>Here’s the thing. A Chromebook is basically an OS with Chrome installed. That’s it. On a personal one, that’s
+            just boring. On one <b>issued by a school</b>? It most likely comes with a “neat” feature called GoGuardian.
+            For spyware… sorry, I mean for “security” purposes.</p>
+
+        <h2>It’s a bare-minimum OS, with a landlord</h2>
+        <p>Paying for a full desktop OS and getting the Temu version is how it feels. No real file manager, no full
+            desktop software, just a browser and a cloud drive. I once had to teach a junior (a 16–17 year old!) how to
+            find files with File Explorer. Friends have asked me where the browser is or how to drag and drop once they
+            touched Windows or macOS. That’s not a student problem. That’s a tech literacy problem the laptop
+            <i>created</i>.</p>
+
+        <div class="card" style="text-align:center;border-color:#4a2a2a">
+            <b>Spec sheet of the “best” school Chromebook</b>
+            <ul class="spec" style="margin-top:12px">
+                <li>Processor <span>5–8 year old, lowest tier</span></li>
+                <li>RAM <span>4GB (survives 1–2 Chrome tabs)</span></li>
+                <li>Storage <span>~120GB, “it’s all Google Drive anyway”</span></li>
+                <li>Build <span>Flimsy plastic. One drop and it’s over.</span></li>
+                <li>Battery <span>Great, but it’s powering 8-year-old hardware</span></li>
+            </ul>
+        </div>
+
+        <h2 id="evidence">The evidence: what “management” really means</h2>
+        <p>Don’t take my word for it. Here’s what people who’ve actually dealt with this stuff say.</p>
+
+        <div class="card">
+            <div class="src"><span class="pill">▶ YouTube</span> SnipeSnap · “Your School Must Ban GoGuardian
+                IMMEDIATELY!” · 2026</div>
+            <blockquote>GoGuardian “can see all your tabs and your teacher can close them/open, pause your browser, ban
+                websites, see YOUR screen live with no warning.”</blockquote>
+            <p style="margin:10px 0 0;color:#b4bfcc;font-size:15px">The same video says there have been cases of
+                keylogging, and that if the AI thinks something is a serious threat, it can call the authorities. What a
+                dystopian world we live in.</p>
+            <a href="https://www.youtube.com/watch?v=jooeqpnpfMg" style="font-size:14px">Watch the video →</a>
+        </div>
+
+        <div class="card">
+            <div class="src"><span class="pill">▶ YouTube</span> Sky News · “US School Spies On Pupils Through Webcams”
+                · 2010</div>
+            <blockquote>The school used security software intended for antitheft, with a feature that could turn on the
+                webcam to see its surroundings.</blockquote>
+            <p style="margin:10px 0 0;color:#b4bfcc;font-size:15px">Some employees misused it and took pictures of
+                students, sometimes in “vulnerable situations.” One student was shown a photo of an “inappropriate
+                action,” but the background was <b>his bedroom</b>. It opened a can of worms, revealed photos of
+                multiple students, and sparked a lawsuit against the school. That’s what giving too much power to
+                faculty looks like.</p>
+            <a href="https://www.youtube.com/watch?v=EUnWl4r4Bog" style="font-size:14px">Watch the video →</a>
+        </div>
+
+        <div class="card">
+            <div class="src"><span class="pill">▶ YouTube</span> Farrell McGuire · “Horrors Found on School Laptops”
+            </div>
+            <!-- TODO: add a pull quote from this video here -->
+            <p style="margin:0;color:#c9d3de">A third source for the “what could possibly go wrong?” file. Watch it and
+                decide for yourself.</p>
+            <a href="https://www.youtube.com/watch?v=2cmBvyAD8qc" style="font-size:14px">Watch the video →</a>
+        </div>
+
+        <div class="ad red"><small>AD</small><button class="x" aria-label="Close ad"
+                onclick="this.closest('.ad').remove()">×</button>
+            <h3>Tired of students having privacy? 🕵️</h3>
+            <p>Introducing <b>BigBrother Lite™</b>. See every open tab, live, with zero warning. Works at school! And at
+                home! And on the neighbor’s wifi!</p>
+            <a class="btn" href="#fix">Get Surveillance</a>
+            <span class="fine">Side effects: distrust, sneaky kids, lawsuits.</span>
+        </div>
+
+        <h2>Meanwhile, on the timeline…</h2>
+        <p>Students noticed. (These accounts are fictional, but you know these people.)</p>
+
+        <div class="tw">
+            <div class="h">
+                <div class="av" style="background:#1d9bf0">T</div>
+                <div>
+                    <div class="n">Trust Me Bro <span class="ck">✔</span></div>
+                    <div class="u">@trustmebro_ok</div>
+                </div>
+            </div>
+            <p>my school laptop closed my tab while i was typing my essay. i never told anyone i was typing an essay.
+                who told it 💀</p>
+            <div class="t">9:41 PM · Nov 3, 2026 · <b style="color:#e7e9ea">184K</b> Views</div>
+            <div class="m"><span>💬 2,310</span><span>🔁 14.8K</span><span>❤️ 96.2K</span></div>
+        </div>
+
+        <div class="tw">
+            <div class="h">
+                <div class="av" style="background:#8250df">4</div>
+                <div>
+                    <div class="n">4GB of RAM Survivor</div>
+                    <div class="u">@two_tabs_max</div>
+                </div>
+            </div>
+            <p>opened a 3rd tab and the fans sounded like a jett engine. now my thighs got cooked...</p>
+            <div class="t">3:12 PM · Oct 29, 2026</div>
+            <div class="m"><span>💬 612</span><span>🔁 5.1K</span><span>❤️ 41.7K</span></div>
+        </div>
+
+        <div class="tw">
+            <div class="h">
+                <div class="av" style="background:#d1621f">H</div>
+                <div>
+                    <div class="n">hallway pass denied</div>
+                    <div class="u">@hallway_denied</div>
+                </div>
+            </div>
+            <p>at home. on MY wifi. on a Saturday. teacher: “saw you on that site lol.” sir it is SATURDAY</p>
+            <div class="t">11:08 AM · Nov 8, 2026</div>
+            <div class="m"><span>💬 1,904</span><span>🔁 22.3K</span><span>❤️ 118K</span></div>
+        </div>
+
+        <div class="tw">
+            <div class="h">
+                <div class="av" style="background:#2da44e">C</div>
+                <div>
+                    <div class="n">ctrl+alt+delete me</div>
+                    <div class="u">@ctrl_alt_deleted_</div>
+                </div>
+            </div>
+            <p>they said the web filter was “for safety.” it blocked my bio homework and flagged a Bible verse. the
+                robots are NOT okay</p>
+            <div class="t">6:55 PM · Nov 11, 2026</div>
+            <div class="m"><span>💬 438</span><span>🔁 3.9K</span><span>❤️ 27.5K</span></div>
+        </div>
+
+        <div class="tw">
+            <div class="h">
+                <div class="av" style="background:#bf3989">F</div>
+                <div>
+                    <div class="n">file explorer? never heard of her</div>
+                    <div class="u">@wheres_my_folder</div>
+                </div>
+            </div>
+            <p>my first week on a real Windows laptop: “where is the browser.” “where is my file.” “why is there so much
+                STUFF.” chromebook raised me wrong</p>
+            <div class="t">8:20 AM · Nov 14, 2026</div>
+            <div class="m"><span>💬 355</span><span>🔁 6.4K</span><span>❤️ 52.9K</span></div>
+        </div>
+
+        <h2>It’s not just me: the receipts</h2>
+        <p>Real reporting backs this up. Short summaries below, links go to the full stories.</p>
+        <div class="news">
+            <a class="card"
+                href="https://www.the74million.org/article/survey-reveals-extent-that-cops-surveil-students-online-in-school-and-at-home/"
+                target="_blank" rel="noopener">
+                <div class="src"><span class="pill">The 74</span> Survey on monitoring and police</div><b>Survey Reveals
+                    Extent that Cops Surveil Students Online — in School and at Home</b>
+                <p>Per the article, tools like GoGuardian can share flagged activity with school police, including on
+                    nights and weekends. The reporting also found monitoring is often used for discipline, not just
+                    safety.</p>
+            </a>
+            <a class="card" href="https://eff.org/deeplinks/2023/10/how-goguardian-invades-student-privacy"
+                target="_blank" rel="noopener">
+                <div class="src"><span class="pill">EFF</span> Electronic Frontier Foundation</div><b>How GoGuardian
+                    Invades Student Privacy</b>
+                <p>The EFF warns that monitoring can happen whether or not a student is on school grounds, and that
+                    flagging can mischaracterize students or even out them to families.</p>
+            </a>
+            <a class="card"
+                href="https://www.edsurge.com/news/2025-10-14-what-do-we-know-about-the-edtech-services-that-watch-students"
+                target="_blank" rel="noopener">
+                <div class="src"><span class="pill">EdSurge</span> Edtech reporting</div><b>What Do We Know About the
+                    Edtech Services That Watch Students?</b>
+                <p>Most monitoring companies in the report watch students around the clock, and school-issued devices
+                    tend to be tracked more than personal ones. Only some use human review teams.</p>
+            </a>
+            <a class="card"
+                href="https://www.govtech.com/education/k-12/monitoring-student-searches-raises-questions-about-privacy"
+                target="_blank" rel="noopener">
+                <div class="src"><span class="pill">GovTech</span> K-12 coverage</div><b>Monitoring Student Searches
+                    Raises Questions About Privacy</b>
+                <p>Beacon can contact someone outside the school when it flags activity after hours, in some districts
+                    including law enforcement. Critics also found harmless pages flagged, like a Bible verse.</p>
+            </a>
+        </div>
+
+        <div class="ad blue"><small>AD</small><button class="x" aria-label="Close ad"
+                onclick="this.closest('.ad').remove()">×</button>
+            <h3>GUARD THE STUDENTS™ (from having privacy)</h3>
+            <p>Gaggle. GoGuardian. Beacon. Pick your flavor of “safety.” Now monitoring students <b>24/7</b>, because 8
+                hours wasn’t enough.</p>
+            <a class="btn" href="#fix">Learn more (we’ll know if you do)</a>
+            <span class="fine">Parody ad. Please don’t sue me.</span>
+        </div>
+
+        <h2>“Okay, so… ban everything?” No.</h2>
+        <p>A strict parent creates sneaky kids. The more you block and spy, the harder students work to find loopholes.
+            And it teaches them that technology is something to fear. Meanwhile ChromeOS is a sandbox: nothing can
+            really hurt it, which sounds good on paper. But if a student can’t break anything, they can’t learn
+            anything. (I learned the hard way. I tried to install a pirated Premiere Pro and had to wipe my PC. Worth
+            it. Best lesson I ever got.)</p>
+
+        <div class="big" id="fix">Safety shouldn’t <em>sacrifice</em> privacy.</div>
+
+        <h2>My solution</h2>
+        <div class="fix">
+            <h3>1. Spend a little more on a real OS</h3>
+            <p>If a district is already spending a vast budget on cheap Chromebooks, spend a bit more on Windows or Mac
+                laptops. They’re what students will actually use in college and jobs, they teach tech literacy, and as a
+                bonus they teach troubleshooting. Students learn by fixing things, not by hitting a wall.</p>
+        </div>
+        <div class="fix">
+            <h3>2. A web filter, not a window into their screen</h3>
+            <p>Unrestricted internet isn’t the answer either. A basic filter that blocks harmful or inappropriate sites
+                is good. Watching students’ live screens and tabs is Big Brother. Keep the filter, drop the spying.</p>
+        </div>
+        <div class="fix">
+            <h3>3. Off the clock means off the grid</h3>
+            <p>School devices are often the only tech some students can rely on. That shouldn’t mean being tracked or
+                logged outside school hours, on home wifi or any network off campus. Location tools should be limited to
+                cases like a student reporting a laptop lost.</p>
+        </div>
+
+        <p>A Chromebook doesn’t teach how an actual OS works, and bad experiences with tech chosen for someone else’s
+            convenience make students <i>hate</i> technology. Give them real tools, reasonable rules, and some privacy.
+            That’s the whole pitch.</p>
+
+    </main>
+    <footer>
+        <div class="wrap">
+            <h4>Works Cited</h4>
+            <p>Sky News. “US School Spies On Pupils Through Webcams.” <i>YouTube</i>, 20 Feb. 2010,
+                youtube.com/watch?v=EUnWl4r4Bog.</p>
+            <p>SnipeSnap. “Your School Must Ban GoGuardian IMMEDIATELY!” <i>YouTube</i>, 1 Mar. 2026,
+                youtube.com/watch?v=jooeqpnpfMg.</p>
+            <p>Farrell McGuire. “Horrors Found on School Laptops.” <i>YouTube</i>, youtube.com/watch?v=2cmBvyAD8qc.</p>
+            <p>The 74; Electronic Frontier Foundation; EdSurge; GovTech (articles linked above).</p>
+            <div class="disc"><b style="color:var(--tx)">Heads up:</b> the ads, the product names in them (like
+                “BigBrother Lite™”), and every tweet and username on this page are fictional parody made for a class
+                assignment. The video quotes and news stories are real and linked.</div>
+            <p style="text-indent:0;padding:0;margin-top:18px">Angel Fernandez Astorga · HON 1100, Prof. Shepherd ·
+                Genre Translation (Paper 3)</p>
+        </div>
+    </footer>
+    <div id="sim" role="dialog" aria-label="Student POV simulation" hidden>
+        <div class="simbox">
+            <div class="simtop"><b>🛡 SchoolAdmin Console</b><span class="live">● LIVE</span><button id="simx">Exit
+                    simulation ✕</button></div>
+            <p class="simnote">FICTIONAL SIMULATION. This is what an admin dashboard could show about <b>you</b>.
+                Nothing you type is recorded or sent anywhere, and your camera is never used.</p>
+            <div class="sg">
+                <div class="pane">
+                    <h5>Student device · CHRM-0412</h5>
+                    <div style="font-size:12px;color:var(--mut)">Sat 9:41 PM · <b style="color:var(--acc)">OFF
+                            CAMPUS</b> · Home Wi-Fi</div>
+                    <div class="screen">
+                        <div class="bar">🔒 homework-help.example/search</div><input id="sinp"
+                            placeholder="Type a search… (try “shoot hoops”)" autocomplete="off">
+                    </div>
+                </div>
+                <div class="pane">
+                    <h5>Webcam · <span id="camst">OFF</span></h5>
+                    <div class="feed" id="feed">
+                        <div class="sil"></div><span class="rec">● REC</span>
+                    </div>
+                </div>
+                <div class="pane">
+                    <h5>Keystroke log</h5>
+                    <pre id="klog"></pre>
+                </div>
+                <div class="pane">
+                    <h5>AI alerts &amp; activity</h5>
+                    <ul id="alog"></ul>
+                </div>
+            </div>
+            <div id="reveal">
+                <p><b>Just kidding.</b> Nothing was recorded and that “webcam” is a drawing. Real students don’t get a
+                    “just kidding.” They get a laptop that watches, on school wifi and at home.</p><button class="btn"
+                    id="fixgo">See the fix →</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var sim = document.getElementById('sim'), inp = document.getElementById('sinp'), kl = document.getElementById('klog'), al = document.getElementById('alog'), feed = document.getElementById('feed'), cs = document.getElementById('camst'), rv = document.getElementById('reveal'), T = [], fl = {};
+            var words = { naked: 'explicit content', cannabis: 'drug references', kill: 'violent language', shoot: 'violent language', gun: 'weapons' };
+            function log(t, w) { var li = document.createElement('li'); if (w) li.className = 'w'; li.textContent = t; al.appendChild(li); }
+            function later(f, ms) { T.push(setTimeout(f, ms)); }
+            function reset() { T.forEach(clearTimeout); T = []; fl = {}; al.innerHTML = ''; kl.textContent = ''; inp.value = ''; feed.className = 'feed'; cs.textContent = 'OFF'; rv.style.display = 'none'; }
+            function openSim() {
+                reset(); sim.hidden = false; document.body.style.overflow = 'hidden'; inp.focus();
+                later(function () { log('Screen capture started · student not notified') }, 1200);
+                later(function () { log('Teacher closed tab: “Biology notes”') }, 3200);
+                later(function () { cs.textContent = 'ON'; feed.className = 'feed on'; log('Webcam activated · reason: “suspected stolen”', 1) }, 5200);
+                later(function () { log('Location logged · home Wi-Fi · Saturday 9:41 PM', 1) }, 8000);
+                later(function () { log('Keystrokes logging · 0 humans reviewing') }, 11000);
+                later(function () { rv.style.display = 'block' }, 17000);
+            }
+            function closeSim() { reset(); sim.hidden = true; document.body.style.overflow = ''; }
+            document.getElementById('povbtn').onclick = openSim;
+            document.getElementById('simx').onclick = closeSim;
+            document.getElementById('fixgo').onclick = function () { closeSim(); document.getElementById('fix').scrollIntoView({ behavior: 'smooth' }); };
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sim.hidden) closeSim(); });
+            inp.addEventListener('input', function () {
+                var v = inp.value.toLowerCase(); kl.textContent = '> ' + inp.value + '▌';
+                for (var k in words) { if (v.indexOf(k) > -1 && !fl[k]) { fl[k] = 1; log('⚠ FLAGGED “' + k + '” · ' + words[k] + ' · AI confidence 91% · alert sent to counselor + law enforcement (after hours)', 1); log('Context checked: no'); } }
+            });
+        })();
+    </script>
+</body>
+
+</html>
