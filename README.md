@@ -16,3 +16,10 @@ Uhh its my school project for HON 1100 (Writing Rhetorically) its a translation 
   
 > [!NOTE]
 some might not be reflected in this repo since this was created after I was almost done with the website layout and content.
+
+<pre>  
+       へ         ╱| 
+    ૮ - ՛)       (` -7.   
+    / ⁻៸|        |、⁻〵
+ 乀(ˍ,ل ل        じしˍ,)ノ
+</pre>
