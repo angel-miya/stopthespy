@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 
+//heading and styling
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,11 +9,11 @@
     <style>
         :root {
             color-scheme: dark;
-            --bg: #0d1117;
+            --bg: #000000;
             --card: #161b22;
             --card2: #1c232d;
             --line: #2a323d;
-            --tx: #e6edf3;
+            --tx: #ffffff;
             --mut: #8b96a5;
             --acc: #ff5d5d;
             --acc2: #58a6ff;
@@ -22,6 +23,8 @@
             padding-top: env(safe-area-inset-top, 0px);
             padding-bottom: env(safe-area-inset-bottom, 0px)
         }
+
+//ad design and styling
 
         html {
             scroll-padding-top: env(safe-area-inset-top, 0px)
@@ -241,7 +244,8 @@
             font-weight: 800;
             font-size: 14px;
             color: #fff;
-            flex: none
+            flex: none;
+            object-fit: cover
         }
 
         .lead {
@@ -709,10 +713,11 @@
     </style>
 </head>
 
+//site building starts hereeee
 <body>
     <nav>
         <div class="wrap">
-            <div class="logo">Tech<b>Rants</b>.</div><span>School Tech · Opinion</span>
+            <div class="logo">Tech<b>Rants</b>.</div><span>School EdTech · MY Opinion</span>
         </div>
     </nav>
     <aside class="rail l" aria-hidden="true">
@@ -723,7 +728,8 @@
         </div>
         <div class="ad red"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
             <h3>Can’t see their screen? FIX THAT.</h3>
-            <p>Live view. Open tabs. <b>Zero warning.</b></p><a class="btn" href="https://www.goguardian.com">See everything</a>
+            <p>Live view. Open tabs. <b>Zero warning.</b></p><a class="btn" href="https://www.goguardian.com">See
+                everything</a>
         </div>
     </aside>
     <aside class="rail r" aria-hidden="true">
@@ -755,29 +761,29 @@
             <p class="lead">Why managed Chromebooks suck at their job, and why “for security purposes” should make you
                 nervous.</p>
             <div class="by">
-                <div class="av">A</div>
+                <img class="av" src="data:image/jpeg;base64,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" alt="Angel's avatar">
                 <div><b style="color:var(--tx)">Angel Astorga</b><br>HON 1100 · about 6 min read? idfk
                 </div>
             </div>
         </header>
 
-        <p>You’re about to read how I trash talk a computer everyone hates. Btw... my first computer was a Chromebook, and <i>that’s exactly why</i>
+        <p>You’re about to read how I trash talk a computer everyone hates. Btw... my first computer was a Chromebook,
+            and <i>that’s exactly why</i>
             they suck.</p>
         <p>Here’s the thing. A Chromebook is basically an OS with Chrome installed. That’s it. On a personal one, that’s
             just boring. On one <b>issued by a school</b>? It most likely comes with a “neat” feature called GoGuardian.
             For spyware… sorry, I mean for “security” purposes.</p>
 
         <h2>It’s a bare-minimum OS, with a landlord</h2>
-        <p>Paying for a full desktop OS and getting the Temu version is how it feels. No real file manager, no full
-            desktop software, just a browser and a cloud drive. I once had to teach a junior (a 16–17 year old!) how to
-            find files with File Explorer. Friends have asked me where the browser is or how to drag and drop once they
-            touched Windows or macOS. That’s not a student problem. That’s a tech literacy problem the laptop
-            <i>created</i>.</p>
+        <p>Paying for a full desktop OS and getting the child-locked version is how it feels. No real file manager, no full
+            desktop software, just a browser and a cloud drive. People have asked me where the browser is or how to drag and drop once they
+            touched Windows or macOS. That’s not a student problem. That’s a tech literacy problem the laptop <i>created</i>.
+        </p>
 
         <div class="card" style="text-align:center;border-color:#4a2a2a">
             <b>Spec sheet of the “best” school Chromebook</b>
             <ul class="spec" style="margin-top:12px">
-                <li>Processor <span>5–8 year old, lowest tier</span></li>
+                <li>Processor <span>5–8 year old, lowest tier Iutel Celery or AMA Athlete </span></li>
                 <li>RAM <span>4GB (survives 1–2 Chrome tabs)</span></li>
                 <li>Storage <span>~120GB, “it’s all Google Drive anyway”</span></li>
                 <li>Build <span>Flimsy plastic. One drop and it’s over.</span></li>
@@ -835,7 +841,7 @@
 
         <div class="tw">
             <div class="h">
-                <div class="av" style="background:#1d9bf0">T</div>
+                <img class="av" src="data:image/jpeg;base64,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" alt="Trust Me Bro avatar">
                 <div>
                     <div class="n">Trust Me Bro <span class="ck">✔</span></div>
                     <div class="u">@trustmebro_ok</div>
@@ -844,12 +850,12 @@
             <p>my school laptop closed my tab while i was typing my essay. i never told anyone i was typing an essay.
                 who told it 💀</p>
             <div class="t">9:41 PM · Nov 3, 2026 · <b style="color:#e7e9ea">184K</b> Views</div>
-            <div class="m"><span>💬 2,310</span><span>🔁 14.8K</span><span>❤️ 96.2K</span></div>
+            <div class="m"><span>💬 2,310</span><span>↺ 14.8K</span><span>♡ 96.2K</span></div>
         </div>
 
         <div class="tw">
             <div class="h">
-                <div class="av" style="background:#8250df">4</div>
+                <img class="av" src="data:image/jpeg;base64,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" alt="4GB of RAM Survivor avatar">
                 <div>
                     <div class="n">4GB of RAM Survivor</div>
                     <div class="u">@two_tabs_max</div>
@@ -857,12 +863,12 @@
             </div>
             <p>opened a 3rd tab and the fans sounded like a jett engine. now my thighs got cooked...</p>
             <div class="t">3:12 PM · Oct 29, 2026</div>
-            <div class="m"><span>💬 612</span><span>🔁 5.1K</span><span>❤️ 41.7K</span></div>
+            <div class="m"><span>💬 612</span><span>↺ 5.1K</span><span>♡ 41.7K</span></div>
         </div>
 
         <div class="tw">
             <div class="h">
-                <div class="av" style="background:#d1621f">H</div>
+                <img class="av" src="data:image/jpeg;base64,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" alt="hallway pass denied avatar">
                 <div>
                     <div class="n">hallway pass denied</div>
                     <div class="u">@hallway_denied</div>
@@ -870,39 +876,39 @@
             </div>
             <p>at home. on MY wifi. on a Saturday. teacher: “saw you on that site lol.” sir it is SATURDAY</p>
             <div class="t">11:08 AM · Nov 8, 2026</div>
-            <div class="m"><span>💬 1,904</span><span>🔁 22.3K</span><span>❤️ 118K</span></div>
+            <div class="m"><span>💬 1,904</span><span>↺ 22.3K</span><span>♡ 118K</span></div>
         </div>
 
         <div class="tw">
             <div class="h">
-                <div class="av" style="background:#2da44e">C</div>
+                <img class="av" src="data:image/jpeg;base64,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" alt="ctrl+alt+delete me avatar">
                 <div>
                     <div class="n">ctrl+alt+delete me</div>
                     <div class="u">@ctrl_alt_deleted_</div>
                 </div>
             </div>
             <p>they said the web filter was “for safety.” it blocked my bio homework and flagged a Bible verse. the
-                robots are NOT okay</p>
+                robots are NOT okay. fuh u clankers</p>
             <div class="t">6:55 PM · Nov 11, 2026</div>
-            <div class="m"><span>💬 438</span><span>🔁 3.9K</span><span>❤️ 27.5K</span></div>
+            <div class="m"><span>💬 438</span><span>↺ 3.9K</span><span>♡ 27.5K</span></div>
         </div>
 
         <div class="tw">
             <div class="h">
-                <div class="av" style="background:#bf3989">F</div>
+                <img class="av" src="data:image/jpeg;base64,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" alt="file explorer? never heard of her avatar">
                 <div>
                     <div class="n">file explorer? never heard of her</div>
                     <div class="u">@wheres_my_folder</div>
                 </div>
             </div>
             <p>my first week on a real Windows laptop: “where is the browser.” “where is my file.” “why is there so much
-                STUFF.” chromebook raised me wrong</p>
+                STUFF.” chromebook raised me wrong brochacho 🥀</p>
             <div class="t">8:20 AM · Nov 14, 2026</div>
-            <div class="m"><span>💬 355</span><span>🔁 6.4K</span><span>❤️ 52.9K</span></div>
+            <div class="m"><span>💬 355</span><span>↺ 6.7K</span><span>♡ 52.9K</span></div>
         </div>
 
         <h2>It’s not just me: the receipts</h2>
-        <p>Real reporting backs this up. Short summaries below, links go to the full stories.</p>
+        <p>Real reporting backs this up. Short summaries below, links go to the full stories. (I aint making shi up)</p>
         <div class="news">
             <a class="card"
                 href="https://www.the74million.org/article/survey-reveals-extent-that-cops-surveil-students-online-in-school-and-at-home/"
@@ -983,84 +989,12 @@
     <footer>
         <div class="wrap">
             <h4>Works Cited</h4>
-            <p>Sky News. “US School Spies On Pupils Through Webcams.” <i>YouTube</i>, 20 Feb. 2010,
-                youtube.com/watch?v=EUnWl4r4Bog.</p>
-            <p>SnipeSnap. “Your School Must Ban GoGuardian IMMEDIATELY!” <i>YouTube</i>, 1 Mar. 2026,
-                youtube.com/watch?v=jooeqpnpfMg.</p>
-            <p>Farrell McGuire. “Horrors Found on School Laptops.” <i>YouTube</i>, youtube.com/watch?v=2cmBvyAD8qc.</p>
-            <p>The 74; Electronic Frontier Foundation; EdSurge; GovTech (articles linked above).</p>
-            <div class="disc"><b style="color:var(--tx)">Heads up:</b> the ads, the product names in them (like
+            <p>Works cited on this <a href="https://github.com/angel-miya/stopthespy">Repository Link</a></p>
+            <div class="disc"><b style="color:var(--tx)">NOTICEEEE:</b> the ads, the product names in them (like
                 “BigBrother Lite™”), and every tweet and username on this page are fictional parody made for a class
                 assignment. The video quotes and news stories are real and linked.</div>
-            <p style="text-indent:0;padding:0;margin-top:18px">Angel Fernandez Astorga · HON 1100, Prof. Shepherd ·
+            <p style="text-indent:0;padding:0;margin-top:18px">Angel Fernandez Astorga · HON 1100, Professor Shepherd ·
                 Genre Translation (Paper 3)</p>
         </div>
     </footer>
-    <div id="sim" role="dialog" aria-label="Student POV simulation" hidden>
-        <div class="simbox">
-            <div class="simtop"><b>🛡 SchoolAdmin Console</b><span class="live">● LIVE</span><button id="simx">Exit
-                    simulation ✕</button></div>
-            <p class="simnote">FICTIONAL SIMULATION. This is what an admin dashboard could show about <b>you</b>.
-                Nothing you type is recorded or sent anywhere, and your camera is never used.</p>
-            <div class="sg">
-                <div class="pane">
-                    <h5>Student device · CHRM-0412</h5>
-                    <div style="font-size:12px;color:var(--mut)">Sat 9:41 PM · <b style="color:var(--acc)">OFF
-                            CAMPUS</b> · Home Wi-Fi</div>
-                    <div class="screen">
-                        <div class="bar">🔒 homework-help.example/search</div><input id="sinp"
-                            placeholder="Type a search… (try “shoot hoops”)" autocomplete="off">
-                    </div>
-                </div>
-                <div class="pane">
-                    <h5>Webcam · <span id="camst">OFF</span></h5>
-                    <div class="feed" id="feed">
-                        <div class="sil"></div><span class="rec">● REC</span>
-                    </div>
-                </div>
-                <div class="pane">
-                    <h5>Keystroke log</h5>
-                    <pre id="klog"></pre>
-                </div>
-                <div class="pane">
-                    <h5>AI alerts &amp; activity</h5>
-                    <ul id="alog"></ul>
-                </div>
-            </div>
-            <div id="reveal">
-                <p><b>Just kidding.</b> Nothing was recorded and that “webcam” is a drawing. Real students don’t get a
-                    “just kidding.” They get a laptop that watches, on school wifi and at home.</p><button class="btn"
-                    id="fixgo">See the fix →</button>
-            </div>
-        </div>
-    </div>
-    <script>
-        (function () {
-            var sim = document.getElementById('sim'), inp = document.getElementById('sinp'), kl = document.getElementById('klog'), al = document.getElementById('alog'), feed = document.getElementById('feed'), cs = document.getElementById('camst'), rv = document.getElementById('reveal'), T = [], fl = {};
-            var words = { naked: 'explicit content', cannabis: 'drug references', kill: 'violent language', shoot: 'violent language', gun: 'weapons' };
-            function log(t, w) { var li = document.createElement('li'); if (w) li.className = 'w'; li.textContent = t; al.appendChild(li); }
-            function later(f, ms) { T.push(setTimeout(f, ms)); }
-            function reset() { T.forEach(clearTimeout); T = []; fl = {}; al.innerHTML = ''; kl.textContent = ''; inp.value = ''; feed.className = 'feed'; cs.textContent = 'OFF'; rv.style.display = 'none'; }
-            function openSim() {
-                reset(); sim.hidden = false; document.body.style.overflow = 'hidden'; inp.focus();
-                later(function () { log('Screen capture started · student not notified') }, 1200);
-                later(function () { log('Teacher closed tab: “Biology notes”') }, 3200);
-                later(function () { cs.textContent = 'ON'; feed.className = 'feed on'; log('Webcam activated · reason: “suspected stolen”', 1) }, 5200);
-                later(function () { log('Location logged · home Wi-Fi · Saturday 9:41 PM', 1) }, 8000);
-                later(function () { log('Keystrokes logging · 0 humans reviewing') }, 11000);
-                later(function () { rv.style.display = 'block' }, 17000);
-            }
-            function closeSim() { reset(); sim.hidden = true; document.body.style.overflow = ''; }
-            document.getElementById('povbtn').onclick = openSim;
-            document.getElementById('simx').onclick = closeSim;
-            document.getElementById('fixgo').onclick = function () { closeSim(); document.getElementById('fix').scrollIntoView({ behavior: 'smooth' }); };
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sim.hidden) closeSim(); });
-            inp.addEventListener('input', function () {
-                var v = inp.value.toLowerCase(); kl.textContent = '> ' + inp.value + '▌';
-                for (var k in words) { if (v.indexOf(k) > -1 && !fl[k]) { fl[k] = 1; log('⚠ FLAGGED “' + k + '” · ' + words[k] + ' · AI confidence 91% · alert sent to counselor + law enforcement (after hours)', 1); log('Context checked: no'); } }
-            });
-        })();
-    </script>
-</body>
-
 </html>
