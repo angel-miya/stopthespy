@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="retro">
 
 //this broken element is brought to you by the fact that I am not a great dev so idk how to remove this so i'll embrace it as a happy accident.
 <head>
@@ -968,6 +968,55 @@
             letter-spacing: .03em;
             cursor: pointer
         }
+        /* ===== 2000s theme (default) + toggle ===== */
+        .rtr { display: none }
+        html[data-theme="retro"] .rtr { display: block }
+        .marq { overflow: hidden; white-space: nowrap; background: #000; color: #0f0; font: bold 14px "Courier New", monospace; padding: 4px 0; border-bottom: 2px solid #fff }
+        .marq span { display: inline-block; padding-left: 100%; animation: mq 22s linear infinite }
+        @keyframes mq { to { transform: translateX(-100%) } }
+        .rfoot { text-align: center; font: 13px Arial, sans-serif; color: #000 }
+        html[data-theme="retro"] { --bg: #c0c0c0; --card: #fff; --card2: #e8e8e8; --line: #808080; --tx: #000; --mut: #444; --acc: #c00; --acc2: #0000ee; --ok: #006400; --r: 0px }
+        html[data-theme="retro"] body { background: repeating-linear-gradient(45deg, #c0c0c0 0 4px, #bababa 4px 8px); font-family: "Times New Roman", Times, serif; font-size: 18px; line-height: 1.5 }
+        html[data-theme="retro"] main.wrap { background: #fff; border: 4px ridge #999; margin: 14px auto; padding: 10px 20px 20px }
+        html[data-theme="retro"] nav { background: linear-gradient(90deg, #000080, #1084d0) !important; backdrop-filter: none; border-bottom: 2px solid #fff; color: #fff }
+        html[data-theme="retro"] nav span { color: #fff !important }
+        html[data-theme="retro"] .logo b { color: #ff0 !important }
+        html[data-theme="retro"] h1, html[data-theme="retro"] h2, html[data-theme="retro"] h3 { font-family: Arial, Helvetica, sans-serif }
+        html[data-theme="retro"] h1 { color: #000080; text-shadow: 2px 2px #ccc; letter-spacing: 0 }
+        html[data-theme="retro"] h2 { color: #000080; border-bottom: 3px dotted #f90; letter-spacing: 0 }
+        html[data-theme="retro"] .tag { background: #ff0; color: #c00; border: 1px solid #c00; border-radius: 0; animation: bl 1s infinite }
+        html[data-theme="retro"] .lead { color: #333 !important }
+        html[data-theme="retro"] .av { border-radius: 0 !important; border: 2px inset #888 }
+        html[data-theme="retro"] .btn, html[data-theme="retro"] .bbtn, html[data-theme="retro"] .povbtn { background: #c0c0c0 !important; color: #000 !important; border: 2px outset #fff !important; border-radius: 0 !important; font-family: Arial, sans-serif; font-weight: bold; text-decoration: none }
+        html[data-theme="retro"] .ad { background: #ffffcc !important; border: 3px ridge #f00 !important; border-radius: 0 !important }
+        html[data-theme="retro"] .ad.blue { background: #ccffff !important; border-color: #00f !important }
+        html[data-theme="retro"] .ad.red { background: #ffd6d6 !important; border-color: #c00 !important }
+        html[data-theme="retro"] .ad.hot { background: #ffe0b3 !important; border-color: #f60 !important }
+        html[data-theme="retro"] .ad.teal { background: #ccffe6 !important; border-color: #093 !important }
+        html[data-theme="retro"] .ad h3 { color: #c00 !important; font-family: Arial, sans-serif }
+        html[data-theme="retro"] .ad h3 span { color: #f00 !important }
+        html[data-theme="retro"] .ad p, html[data-theme="retro"] .ad li, html[data-theme="retro"] .ad li b, html[data-theme="retro"] .ad small, html[data-theme="retro"] .ad .x { color: #000 !important }
+        html[data-theme="retro"] .ad .fine { color: #555 !important }
+        html[data-theme="retro"] .ad.hot li { background: #fff; border: 1px solid #f60 }
+        html[data-theme="retro"] .ad img { border: 3px ridge #999; border-radius: 0 }
+        html[data-theme="retro"] .card { border: 2px inset #999 !important; border-radius: 0 }
+        html[data-theme="retro"] .card p, html[data-theme="retro"] blockquote, html[data-theme="retro"] .news b { color: #000 !important }
+        html[data-theme="retro"] blockquote { border-left-color: #00f }
+        html[data-theme="retro"] .src { color: #444 }
+        html[data-theme="retro"] .pill { background: #eee; border-radius: 0 }
+        html[data-theme="retro"] .tw { background: #fff !important; border: 1px solid #808080 !important; border-radius: 0 }
+        html[data-theme="retro"] .tw p, html[data-theme="retro"] .tw .t b { color: #000 !important }
+        html[data-theme="retro"] .tw .u, html[data-theme="retro"] .tw .t, html[data-theme="retro"] .tw .m { color: #555 !important }
+        html[data-theme="retro"] .fix { background: #e6ffe6 !important; border: 2px solid #060 !important; border-radius: 0 }
+        html[data-theme="retro"] .fix h3 { color: #060 !important }
+        html[data-theme="retro"] ul.spec li { background: #f0f0f0; border: 2px outset #fff; border-radius: 0 }
+        html[data-theme="retro"] .big { font-family: Arial, sans-serif; text-shadow: 1px 1px #ccc }
+        html[data-theme="retro"] footer { border-top: 3px double #808080 }
+        html[data-theme="retro"] .disc { background: #ffffcc; border: 2px inset #999; border-radius: 0 }
+        html[data-theme="retro"] #bsk { background: #c0c0c0 !important; color: #000; border: 3px outset #fff !important; border-radius: 0 !important; font-family: Arial, sans-serif }
+        html[data-theme="retro"] #bsk p, html[data-theme="retro"] #bset label { color: #000 !important }
+        html[data-theme="retro"] #bset small { color: #444 }
+        html[data-theme="retro"] .rail { top: 152px }
     </style>
 </head>
 
@@ -975,9 +1024,10 @@
 <body>
     <nav>
         <div class="wrap">
-            <div class="logo">Tech<b>Rants</b>.</div><span>School EdTech · MY Opinion</span>
+            <div class="logo">Tech<b>Rants</b>.</div><span>School EdTech · MY Opinion</span><button class="povbtn" id="themebtn">Switch theme</button>
         </div>
     </nav>
+    <div class="rtr marq"><span>★ ★ ★ Welcome to my homepage!!! ★ This site is best viewed in Internet Explorer 6 ★ Please sign my guestbook ★ Thanks for visiting!!! ★ ★ ★</span></div>
     <aside class="rail l" aria-hidden="true">
         <div class="ad blue" data-ad="ram"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
             <h3>Chromebook slow? 🐏</h3>
@@ -1268,6 +1318,7 @@
     </main>
     <footer>
         <div class="wrap">
+            <p class="rtr rfoot">🚧 UNDER CONSTRUCTION 🚧<br>You are visitor #000042 · Best viewed in Internet Explorer 6 at 800×600</p>
             <h4>Works Cited</h4>
             <p>Works cited on this <a href="https://github.com/angel-miya/stopthespy">Repository Link</a></p>
             <div class="disc"><b style="color:var(--tx)">NOTICEEEE:</b> the ads, the product names in them (like
@@ -1352,5 +1403,18 @@
             var w = window.open(url, '_blank');
             if (!w) location.href = url;
         });
+    </script>
+
+    <script>
+        // theme toggle: 2000s is the default, button switches to the modern look and back
+        (function () {
+            var root = document.documentElement, btn = document.getElementById('themebtn');
+            function label() { btn.textContent = root.getAttribute('data-theme') === 'retro' ? '✨ Switch to modern' : '📼 Switch to 2000s'; }
+            btn.onclick = function () {
+                root.setAttribute('data-theme', root.getAttribute('data-theme') === 'retro' ? 'modern' : 'retro');
+                label();
+            };
+            label();
+        })();
     </script>
 </html>
