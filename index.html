@@ -709,10 +709,269 @@
         #reveal p {
             margin: 0 0 8px
         }
+
+        /* hot computers ad */
+        .ad.hot {
+            border: 2px dashed #ff8a00;
+            background: linear-gradient(135deg, #3a1204, #2a0a2a)
+        }
+
+        .ad.hot h3 {
+            color: #ffb347;
+            font-size: 24px;
+            letter-spacing: .02em
+        }
+
+        .ad.hot h3 span {
+            color: #ff4d4d;
+            animation: bl 1s infinite
+        }
+
+        .ad.hot p {
+            color: #f3c9a6
+        }
+
+        .ad.hot small,
+        .ad.hot .x {
+            color: #ff9a4d
+        }
+
+        .ad.hot ul {
+            list-style: none;
+            margin: 0 0 14px;
+            padding: 0;
+            text-align: left
+        }
+
+        .ad.hot li {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: rgba(0, 0, 0, .35);
+            border: 1px solid #5a2a14;
+            border-radius: 12px;
+            padding: 8px 14px;
+            margin: 6px 0;
+            font-size: 14px;
+            color: #ffd9bf
+        }
+
+        .ad.hot li b {
+            color: #ff7a45
+        }
+
+        .ad.hot .btn {
+            background: linear-gradient(#ff6a00, #ff2d2d);
+            color: #fff
+        }
+
+        .ad.hot .fine {
+            color: #a9684a
+        }
+
+        /* teal ad + clickable ads */
+        .ad {
+            cursor: pointer
+        }
+
+        .ad.teal {
+            border-color: #1f5a4a;
+            background: linear-gradient(135deg, #0f2a24, #0c1a17)
+        }
+
+        .ad.teal h3 {
+            color: #8fe3c5
+        }
+
+        .ad.teal p {
+            color: #a9d3c6
+        }
+
+        .ad.teal small,
+        .ad.teal .x {
+            color: #6bb59d
+        }
+
+        .ad.teal .btn {
+            background: #3fd1a5;
+            color: #04211a
+        }
+
+        .ad.teal .fine {
+            color: #4f8576
+        }
+
+        .ad img {
+            display: block;
+            margin: 8px auto 10px;
+            width: 100%;
+            max-width: 240px;
+            border-radius: 12px
+        }
+
+        /* biscuit banner + notice popup */
+        #bsk {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: max(14px, env(safe-area-inset-bottom));
+            width: min(580px, calc(100% - 24px));
+            z-index: 70;
+            background: #14181f;
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 18px 20px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .65);
+            font-size: 14px;
+            line-height: 1.55
+        }
+
+        #bsk[hidden] {
+            display: none
+        }
+
+        #bsk h4 {
+            margin: 0 0 6px;
+            font-size: 16px
+        }
+
+        #bsk p {
+            margin: 0 0 12px;
+            color: #c3ccd6
+        }
+
+        .brow {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .bbtn {
+            border: 1px solid var(--line);
+            background: var(--card2);
+            color: var(--tx);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font: 700 13px system-ui, sans-serif;
+            cursor: pointer
+        }
+
+        .bbtn.pri {
+            background: #ffcf33;
+            color: #1a1500;
+            border-color: #ffcf33
+        }
+
+        #bset {
+            display: none;
+            margin: 0 0 12px
+        }
+
+        #bset label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-top: 1px solid var(--line);
+            color: #e1e7ee
+        }
+
+        #bset small {
+            display: block;
+            color: var(--mut)
+        }
+
+        #bset input {
+            accent-color: var(--ok);
+            width: 18px;
+            height: 18px;
+            flex: none
+        }
+
+        #ntc {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(0, 0, 0, .78);
+            display: grid;
+            place-items: center;
+            padding: 16px
+        }
+
+        #ntc[hidden] {
+            display: none
+        }
+
+        .ntcbox {
+            position: relative;
+            width: min(560px, 100%);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #fff;
+            color: #000;
+            text-align: center;
+            font-family: Impact, "Arial Black", "Archivo Black", system-ui, sans-serif;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .7)
+        }
+
+        .ntcbox .top {
+            background: #ffd600;
+            padding: 8px 10px 4px;
+            font-size: clamp(56px, 16vw, 96px);
+            line-height: 1.05;
+            letter-spacing: .01em
+        }
+
+        .ntcbox .body {
+            padding: 20px 22px 24px;
+            font-size: clamp(22px, 5.6vw, 34px);
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: .02em
+        }
+
+        .ntcbox .ntcx {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 0;
+            background: #000;
+            color: #fff;
+            font: 700 18px system-ui, sans-serif;
+            cursor: pointer
+        }
+
+        .ntcbox .adl {
+            position: absolute;
+            top: 10px;
+            left: 14px;
+            font: 700 11px system-ui, sans-serif;
+            letter-spacing: .08em;
+            opacity: .6
+        }
+
+        .ntcbox .ok {
+            display: block;
+            margin: 16px auto 0;
+            background: #000;
+            color: #fff;
+            border: 0;
+            border-radius: 999px;
+            padding: 10px 24px;
+            font: inherit;
+            font-size: 18px;
+            letter-spacing: .03em;
+            cursor: pointer
+        }
     </style>
 </head>
 
-//and also this broken container is sponsoed by RAID SHADOW LEGENDS!!!!
+//and also this broken container is sponoed by RAID SHADOW LEGENDS!!!!
 <body>
     <nav>
         <div class="wrap">
@@ -720,24 +979,24 @@
         </div>
     </nav>
     <aside class="rail l" aria-hidden="true">
-        <div class="ad blue"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
+        <div class="ad blue" data-ad="ram"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
             <h3>Chromebook slow? 🐏</h3>
             <p><b>DOWNLOAD MORE RAM™</b>. 100% free. 100% totally safe*.</p><a class="btn" href="#evidence">Download
                 64GB</a><span class="fine">*Trust me bro.</span>
         </div>
-        <div class="ad red"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
+        <div class="ad red" data-ad="screen"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
             <h3>Can’t see their screen? FIX THAT.</h3>
             <p>Live view. Open tabs. <b>Zero warning.</b></p><a class="btn" href="https://www.goguardian.com">See
                 everything</a>
         </div>
     </aside>
     <aside class="rail r" aria-hidden="true">
-        <div class="ad"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
+        <div class="ad" data-ad="loophole"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
             <h3>Found a loophole? Block the WHOLE internet! 🚫</h3>
             <p>Strict parent energy, now for schools.</p><a class="btn" href="#fix">Block it all</a><span
                 class="fine">Sneaky kids not included.</span>
         </div>
-        <div class="ad blue"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
+        <div class="ad blue" data-ad="win98"><small>AD</small><button class="x" onclick="this.closest('.ad').remove()">×</button>
             <h3>Windows 98 called.</h3>
             <p>It wants its speed back. Meet the new <b>Chromebook 4GB</b>.</p><a class="btn" href="#fix">Downgrade
                 now</a>
@@ -745,7 +1004,7 @@
     </aside>
     <main class="wrap">
 
-        <div class="ad"><small>AD</small><button class="x" aria-label="Close ad"
+        <div class="ad" data-ad="cheap"><small>AD</small><button class="x" aria-label="Close ad"
                 onclick="this.closest('.ad').remove()">×</button>
             <h3>Hey schools! Want a cheap, crappy laptop that teaches ZERO tech literacy and spies on students?? 👀</h3>
             <p>Our Managed Chromebook™ bundle: 4GB RAM, one-and-a-half Chrome tabs, and a very curious admin dashboard.
@@ -774,7 +1033,7 @@
             For spyware… sorry, I mean for “security” purposes.</p>
 
         <h2>It’s a bare-minimum OS, with a landlord</h2>
-        <p>Paying for a full desktop OS and getting the child-locked version is how it feels. No real file manager, no full
+        <p>Paying for a full desktop OS and getting the child-locked version is how it feels. No full file system to explore, no full
             desktop software, just a browser and a cloud drive. People have asked me where the browser is or how to drag and drop once they
             touched Windows or macOS. That’s not a student problem. That’s a tech literacy problem the laptop <i>created</i>.
         </p>
@@ -788,6 +1047,19 @@
                 <li>Build <span>Flimsy plastic. One drop and it’s over.</span></li>
                 <li>Battery <span>Great, but it’s powering 8-year-old hardware</span></li>
             </ul>
+        </div>
+
+        <div class="ad hot" data-ad="hot"><small>AD</small><button class="x" aria-label="Close ad"
+                onclick="this.closest('.ad').remove()">×</button>
+            <h3><span>🔥 HOT</span> COMPUTERS NEAR YOU!!! 🔥</h3>
+            <p>3 overheating Chromebooks are in <b>YOUR classroom</b> right now. They just want to run one more tab.</p>
+            <ul>
+                <li>Chromebook_4GB <b>🌡 97°C · 2 ft away</b></li>
+                <li>Chromebook_4GB_2 <b>🌡 94°C · in your backpack</b></li>
+                <li>Chromebook_4GB_3 <b>🌡 101°C · on your lap</b></li>
+            </ul>
+            <a class="btn" href="#evidence">CHAT NOW (it will lag)</a>
+            <span class="fine">*No fan included. Hardware was never designed for this.</span>
         </div>
 
         <h2 id="evidence">The evidence: what “management” really means</h2>
@@ -826,7 +1098,7 @@
             <a href="https://www.youtube.com/watch?v=2cmBvyAD8qc" style="font-size:14px">Watch the video →</a>
         </div>
 
-        <div class="ad red"><small>AD</small><button class="x" aria-label="Close ad"
+        <div class="ad red" data-ad="bigbrother"><small>AD</small><button class="x" aria-label="Close ad"
                 onclick="this.closest('.ad').remove()">×</button>
             <h3>Tired of students having privacy? 🕵️</h3>
             <p>Introducing <b>BigBrother Lite™</b>. See every open tab, live, with zero warning. Works at school! And at
@@ -906,6 +1178,15 @@
             <div class="m"><span>💬 355</span><span>↺ 6.7K</span><span>♡ 52.9K</span></div>
         </div>
 
+        <div class="ad teal" data-ad="posture"><small>AD</small><button class="x" aria-label="Close ad"
+                onclick="this.closest('.ad').remove()">×</button>
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCADUANwDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABAADBQYHAQII/8QARhAAAQMDAwEEBgcHAwIEBwAAAQIDBAAFEQYSITEHE0FRFBUiYXGBCDJVkZOh0SMzQlJTscEWQ2IXciQn4fA0Y4KSsrPx/8QAGQEBAAMBAQAAAAAAAAAAAAAAAAEDBAIF/8QAJhEBAAICAQQDAAIDAQAAAAAAAAECAxEhBBITMRRBUSIyBUJScf/aAAwDAQACEQMRAD8A+nPUdq+zIX4Cf0peo7V9mQvwE/pRtKgC9R2r7MhfgJ/Sl6jtX2ZC/AT+lZ92m9uNu7L9SQbVc4K3I8qE9L79DmCFI4SgJxyVHA+dUTSP0pbo9qmDa9a6TcsMG6LCYcshacbjhJVuAyORyOmaDfPUdq+zIX4Cf0peo7V9mQvwE/pVT7W+1e19k+nE3Oa0uXKkL7qJEbOFPL+PgB4msr0v9Ke7tX2HD15pB2xQLgoJjzAlYCc9CoKHI5HIoPoD1HavsyF+An9KXqO1fZkL8BP6VSe2DteidltmhvNQl3W6XJfdQYbR/eHHKiRk45HTrmqBob6TF5lasg6e13pJ2wKuSw3FkbVpG4nA3BY6E8ZHTNBq96vGkrFfbRYpcWELjeHFIisJjpJUEglSjxwBip71HavsyF+An9K+Ve2ftdVae3q0TPUL7p0upxlKAsgzNyc5Txxjd7+lbgx2v97q/SOnVWdaFajt3p/eF3mP7JVsKcc9MUF69R2r7MhfgJ/Sl6jtX2ZC/AT+lVjtW7Rh2ZafjXc28z+/mNRO7DmzG/POce6obtU7bofZZcLRHnW1yS1cmHnQ4hzBQpA9lAGOSokCg0D1HavsyF+An9KXqO1fZkL8BP6VmHZ122XK86Y1Dfdb6fXpuPZtrhUoKHeoUnIASoZz0HvyKz8/Sz1QXheUdnsn/Su/HpRC9+zOM7sbc/8AvNB9H+o7V9mQvwE/pS9R2r7MhfgJ/SmNMakt2r7DCvtqe76FNaDrauhGeoI8CDkEe6jLjcI1pgSJ811LMaM2p11xXRKUjJNA16jtX2ZC/AT+lVTtJ1Lp3s004L7cLG1KZMhuP3bDDe7KzgHkdKxuf9LXUMmXIuOn9CPzNNRV7XJbgXuKQeSSBtTx4H51MdvOtLXrvsBgaktiyIkm4RVEL6tKCiFJV7wc0G5x7TaZDDbwtkMBxIUAWEcZGfKnPUdq+zIX4Cf0r5zun0rrrbZDcy06NfmaTjqQwq4uBaC8QMEpONo56ZreW9c2VWikayXJ7u0KiCYXFDkIxnGPPPGPOgk/Udq+zIX4Cf0peo7V9mQvwE/pXzi99LPUxfXeI3Z9Jc0qhf8A8Wd+8o/m3Y2g/wDvNb1aNd2O86Mb1gxLSm0rjGUp1fBbSB7QI8xgjFBKeo7V9mQvwE/pVT7SdUac7NLGxd7hYWpTT0puKEMMt7gVng8jpWNzPpb6gkSJF1sug35OmIzm1ctzfuKQeSVAbU/Dmpjt81dbdddith1DalqVFmXSKsJV9ZByQpJ94IIoN2bs1qcbSsWyFhQB/cI/SvXqO1fZkL8BP6VS+0vtXi9m8C0x2YDl3vV0cQxCtrK9q3emVE84A4GavUByS9CYcmMJjyFtpU60le4NqI5Tnxx50DPqO1fZkL8BP6UvUdq+zIX4Cf0o2lQKlSpUGEdp9ghai+kboGJPaQ9HbhvyC2sZSooJIBHxxU59KGyQ7l2Q3OU80nv7cpuRHdHCm1BYB2nwyCao/wBIPUVy0l21aLvtshOTnYMJ51yOj6zjIUe8A/8ApyflUZ2m9tsPtvg23s+0LCnvP3eQ36W661s7ltKske8DGSemBQS75Trbtq7Mot3QJEdnTybj3ToylTu0nJB6nKUn5VoX0jbFBvPZDflymULchMekx3CPabWkjkHw8qo/bfbrh2Y6g0X2h2eE5Mh2JgW2a03/AEcYBPkCCoZ88VAdqP0gYPaxp5rQ2goFwk3G9rQy8XWdvdIyCUjz956AZoCdbWrWNz0N2ado+movrO5WSGhb0co7wqSUj29vVXQ5xzzmuaa+kJo/tHvdqtPaVpRqBc4soGI+sFTLTx4GQcKRzjrkZxVl7TNU6m7C7foZ2ChUnS8FtMO6NNNgqUoJAB3eAPOPeKz/ALVu0nR3ba7Y9PaMsb8m/wAmc2r0xcUNrYRn2hkckefgMUS0XtPbQfpFdmmUpO5qRkY68Kr3rUAfSd0HgAD1dIGB8FVCdu19jaA7VuzfUd1S8u3QGXm3nW07lZxjgeJ5zihu2fWCNNa/7Pe1SPGfmWFcVTa1oTghKxn5HarOPdRC0/Svz/0+tuPtmL/c1G9s9vYuvbF2UxZTaXGlPOKUlQyDtwofmKoHbd2yx+1i2QI2lYMxVltk5h6dOkN92C4pW1DYHn1NaR2rH/zu7Jx/8x7/APGiS+l1PkRezy3xI7JeE26MtrZGf2wTlQQcdQSBVO/6zdrXqr1T/wBHmvQO57j0cRXu72YxjHlitT+kbo+fq7s2kG0NrcuVreRcGEIGVLKPrAe/BJHwqgRPpj6fb0bul26eNTts92qKEfs1PAY3b/BOecdaIWv6LEC+2ns+l26+WuVbFs3F1TDEhsp2tqCVYTnwyTUl9Ju4vW7sZvqmFFKnu6YUQceypYB/KpbsQuGrrv2fQbnrNwquUxSnkJU0G1IZP1AoDxxz8CKK7YtJPa47N75ZIo3SnmN7CfNxB3JHzIxQG6F01bbRoC02WPFZEP0FtK2wkYc3IG4nzzk5rHfpAaDsehOwxVisMdceEu7sOlC3Co7lqOevQe4VG6V+ljZdO6Datd/t1wb1LbGPRDHDXsurQNoJUfq9OQaitYO6pmfRqj3PV0qS7MuF7YkstyPrMsqWdqeecdTz4Gg3LVOnrbE7F7jZ24bIhM2VaUtBI2ja1kHHnkZz51hGqLrJj/RF0vHaCnPS5LTCkAn20BxatnHgSAK+idacdl9491nd/wD1GsVh6Om60+iVa4tsbU5cISPTY6EjKlqbcUSke/BPzoI9jtl7WY9oRaGux5oW9LIYEf0V7ZsxjGOmMVBNnUmm/ox6nt91tcyzl27IbZYeQUbWnFJJCQf4cgirhafphWCNotKblb541NHZ7lUUN+w46Bjdu8ASMkdamGrFrbtV+jpcG9Tku3uelUyE0Wg2ralQU2kjzODj4ig1fSGmbZbdC22xMxGfQfQUNra2jasKQNxPnnJNYt9IXSFl7NuxWFa7FGcagsXhqR3a3ColRJJ5PwoLTv0tbLZdAtQLxbrgnU9vjiIYwawhxxI2glR+r0GQeeDURrX/AFQ/9HSyTdYSpMifOvjMhCZP1m2VKOxJ8enPPnQS/YNd/wDXPa1eb1rSI8xqNERt60xJA9iPFI6tg+OCOf8AkTX0yKwPt+tknRty0v2r2Zk9/Z3G4twSgY72Mrjn3DJHzFbhZ7rEvlqiXSC6l2LLaS80tJyClQyKAylSpUCpUqVBh/aAEq+ktoBKgCDBkgg+PCq1eyaL05pyS/Ks9jt8B985ccjspQpfxIoiTp20TbvFvMm3RnbjDSUR5S0AuNJPUJPhmpGgbkRmZbC48hpt5lwbVtuJCkqHkQetQ1i0LpjTMhyTZbDbre+79dxhhKVH51O0qBidAi3KK5EmxmZMd0bVtOoCkqHvBqKsOhdMaXfcfslht1uecGFOR2EpUR8anKVBGX7TNm1RETDvdriXGOlW9LchsLAPmM12Rpuzy7Mmyv2yI7bEoDaYq2wWwkdAAfKpKlQV9vs/0o1Z/Uzenrai3d6HvRksJCC4OiseYo6bpuz3K4wblMtsZ+bbyTFfWgFbGeu0+FSVKgVVx3s40c9dvW7mmbSufu39+Yyd27z6dasdKgQAAwKVKlQV+d2f6Tud2Td5unbXIuCSFCQ5HSV5HjnHNH3rTtp1HBEC726NOiBaXAy+gKSFJ6HHuqRpUDEiDGlQnIT7CHIzjZaW0oZSpBGCkjyxTVos1vsFuZttqhswobA2tMMp2oQPcKMpUFdkdnWj5d29bv6atTk/du9IVGSVE+fTrVhCQAAAAB0FdpUFfl9n+k593F4ladtb9wBCvSVx0lefPOOTR9705aNSREQ7xbo0+MhxLqWn0BSUrT0IHmKkaVAJcrVBu9udttwiMyobydjjDqdyFp8iKVqtMGx29m3WyK1EhsJ2tMNJwlA8gKLpUCpUqVBXDdpnXvsD4Cui6yz/AL35Co3Jzx0p5Kh0PhQGetZf9X8hS9azP6v5ChMjGetcCgen3UBnrSZ/W/Kl61l/1fyFBhYxXjveuBQH+tZnTvefgKRucvH778hQBcJGPGuBZHU5oDvXEvJHe/kK8m7zf635CgFL5zmubzjrQHm7zf62PkKXrabj98fuFR+7Bwa7u99Af63mkD9v+Qr0m6zSf335CgEKTnkU6HEnwoDBdJmP3x+4UhdJf9Y/cKGHPTpXlZwOOtAb61l/1fyFek3SUT+9/IVWr/qSLp+Ep55SXHyP2UcKAU4f8D31QInaDf03FMl+QwtgnK4uwBAT5A9c++qr5q04lbjw3vzWGz+sZJ/3Pyr0J8k/7n5VEWq6xbzbmJ8NW5l5ORnqD4g+8UaOmasidq5jQn1hJ/qflXRPkn/c/Khq7nwxUoE+nSc/vPyronSP6n5UPXQeKAlM2QTy5+Ve/Snv5zQqTg06KAgSXf580vSHf5zTSenWnkHKaCtZpZzTQdHHOK4XT5/MUD2ccZrmdvxpnvOeteS6POgIUrgE1zeB0pjvPhXe8HTIoHCs5ryVZPWm93TnmlnOPOo2Pe7nBroPkaGkSmIqSp95toAZ9tQFVi4do0COpTUVh2SRx3n1UH/Nc2yVr7l1WlreoW+mZU6NAR3kl9tlPmo4rP5OvrtIBDDTUdB6KwSR86hpy5c0d69IW+pXiTnFZ79ZSPXLTTo7z/bhoknW9kjR++TK70fyNpO6vK+0HT7S0pVMOFjIUEE4+PlWVPJ3Db3iir7qYWxk7UOPZPUbhWb59vxqj/H1/WsntN0+2sthySseC0tEpNDntZsAWkONTkgnCiG+nPxrOG4SXQhKkr3JHgoEmo66W1loKeWXcAdCeKfOt+J+BT9We4Jeuk164SFb3nlbufBPgB7sUA/FWkEEZSfGuadnruNqC1kpLQKSo+GOmflRs58KZQEFIJHCRgqNVzu/Mu4mMfEJnQeqEaaDsWctaoLyt6FJG4tLxzx5GtEtuq7LdMCLcWFKPRCjsP3Gsijshlod8Qe8GSkj+9cbhtLcKm2PmelXY+otjjU8qcmCuSe6J03QHIyOR510dM1jEK4XKA6Fw7g/GAP1N25J+R4q5WXtCSohm8NIbOcB9r6p96h4fKtOPqqW49MmTprV59ruDkV1PWmY8hmS0l1h1Dra+UqQcg04D51pZziR5GnabQPur2PyoPYODmnAojoaZpwKGKCqA5FeS4BnOKb3Yrz1qEnCvJ8MVzdjwFNKOCRXKB4ryOKQUT0pjKQkkkJAGST0Aqnjta0y4uUxGkuvSGVFCEBvAePmk+KffSeCOVvn3GNbI6pEx9LLSRypR/IeZqg3zX0y4oWxbQYrCuA6ThxQ/wAVVLlerjqGSZEx3fg+y2kYQ2PIU3gpTtUOPca87N1c71R6fT9HGu64lxa3D3rjpfd6krVuP3149KKjktqHmKBU422vGwj/AJZp9lakIJQ6kg9QTmsEzM8y9GtIr6SzUtLzO1o+2POuxLmGllt9ODmoQOmO73i21JST1Qcin5jKZLfesKVuHPuNQjthLPOMlwHjnwoYxyXitRGB4VAQrhIZk7VpDiM+fIqZXNWpH7VOzxSrPBpo1oYmG2F98he1ROPlTriHH2yke2k5AyOlR7U5HdlR5PuNGxbgjuiUckeFHFoR0GE/Z5K1MOAoWfbQehqTZYjS5pdfkJioTgjCMlXuHlQxlIUCp/2cnFNOPY9ptJcTjPB6VbXJMKr07liMmEhe1tanhjqR0rqZ8dpWCDz+VVFy+tMLLeFbh1AGa6iXLlI3txXNvQKUNoNdTe0uYxRC3IfZcWcLTiuSG0EElxKcjgnpVTZ9ZPuFHfNMHGfZG40X6CtgpmPvLlqb6IdOBjx4qIr+utLjpfUj1lmMN+kNusOOBDiUKynBOM+4itZH1vnXzha5sK2pfREj92y45laD9ZHw92a2LQ+tUX9Pq6UpKZrSMpXkAPpHGcfzDxFej02SP6zLzuoxzvu0uTZ8zToORmh05p5JBGK1sj1XaQpUFMUsdK5v601vBGT4V5yMGo2l7K+vNc3njmvBWAfLNcSrNRsRGtXtulp7JkKjqktlhDieqSryr55k6Rv0GQDCUh7Z9VbTgSfuNW3tp1Lc4+sWYMOS9HaixkbQk4C1L5JI6HwHyqjnXF4LSkd+0tecd4WhuT8K60mD7i9Y24ZLE4e/u94/KmF6zv7HElIx0w4xtrjOvL7DSFCe6tCyEq4TuT/2nHBoS96hTewye+nqcSCFiQ7vB8iPfVc4KT7hdXPkj7HM69uCDzGiOA+Ckn/Brn+tJeSoRIoJ8gr9aroNes8eFc/Gx/jv5OT9WBrWs1k8x2VA+BKsf3p6P2gSWnMLjsBtR9oJJzj3ZNXLSGrtNw9K2+PcZNuEphK0Ft5AUr6xwT7Jr3cdRaIkqWrbanFqTgktAf2Fc/Gx/iPlZP1XWtSw5zhWwsIc67T1FWezSG7jEcbeWFe41BypmiFry2xb0HYAlSMg58TxQYvtrgKDdvkuPuOqCAhPCRk4ySfjWbL0X/LVj676smn2jbnDyS0pWP8AtNFwHfaIBznnNScjThloUy9JUcKB3BIzmnYemUx87JKj71JHFZ56ey75VNcotze88Wj08KLgpcRjn2B0GKOesDq1Fxp4FWOhFcRZprIBCdx8Qk08F4+kfIpP2i7nbI6HPSGn+5cVzgeNKF6eTuMtJSeOUjNF3C3zXAlPoL6z5pHAp612S6khPq9zaropagAn86Vpb1pM5a63sMY095tTiZ+0g8pDYGadj2+4PRuJQSf4t2Dn5VZ4mlLg6gFwsJJ/hKv0pPaHnrG1kJST4oexirvBf8UfIr+qaiCW1F0qBUeCTV+7L9NPSp6Lw4VtR4yvYGP3y8Y4PkPGnrD2dpQ8HrmoOoB4aByD8TWiw22o7SGmkJbQgYSlIwAKvw4Jie6yjN1ETHbUYMA46U4ngU0Dg+dewSK2MZ4Uq8pUDx416oM+Kya4T5mvBcAIGa8KcGeOa4SdyMZzSS4B86HKjjBqqdomuE6KsnfMLSq5ScoitnwPisjyH98VOhk3bBJ39oFxxJElKQ2E7VZDQCR7HxBz99UZ1XdPOpPCc7gT5HmuyJC3XFvPOKcdcUVrWo5KlHkk0I66XAFKJOBgDyFdujjr6FthsH+LOcdKKLbCouyFElOvn6zy+An3JSP7miLVaw6EOJRuyRgEVcIFufjNhCghO/j4fGs+XqIpw0YuntdSIlgu85xKWIEhxR4GBipBvSd6UShUdLak9d6wMVoaEJs8ZLjSt5JyeeBT0J2NMdCnAc9T5Gsk9dP1DXHQR9yoMbQV4kqA7yKM9TuJ20LddF3q0AuuMl5hPJcayR8xWpXUJQ2ksOBpIPKR40O7qBIZ2j2jjGTXMddffpM9DXXEsdCgDjOKfSN3ANaC8mDeliO/b2XCo4CwkJUPmKjL/oJm1xFzIlybCUDcpl/gn3JPjWzH1Vb8MmTprU5aJoK+s6isbaVOkzYiEtyErHJ8lDzB/vVlTHSAOnPl4VlXY3DlvahelI3+itR1JdVj2VE/VT8c8/KtlDWTwKtmsb2zbCtx8dafQ0U+Ap5tjPXmiEsYHAFTpBhtvzGB5UUwg5HAwadRH8duaIaYHkajQfZHQ+VHNYScYyTQzLWDjrRqWwQMjmukHmeCPdRzJ3Yz4UG2gjGaKZyDUoGJORXoGm0GnBQe09fjToptKehzTlBmW/kDmvAWaaU5g45zSDgHiCahKqdoHaTC0S0iO3sl3J0EpZB4aH8y/L3DxrAdQ6muOp7mq43J9TrpTsSPBCfBIHgK2uanTF0sk+z6jkswp0l119a5KChbayrCVIURyAAngHpmsTk6SvbAU76ukqiBWG5JbKW3Rk4UnPXOMikOoRxQHW1KKyCOQkjrTIz9XA+dEOocYGxxCkHpyKZKkgcjipSnNLTe5kCOvGCcjPn4AVbJU1awlGCF58qzuPJMaU28n+FQPNaFGfalumUn20qTuT91ed1lNT3PR6K/E1Skds9wlMtxOTyAfCpOEzEiMKWXMqPQ++oWFHNzcLr25CR0OeKlXU29KUsKWfcAawS9CEc8pUiWllMnIUT41KtWaM2n2sr4zkmh1G2wk7kBAV5nrQ8nUTQb2sp3H3GhtJLgMuN92xhtXu8qNZ0nEuQaZlvPqjtkEspUAHD7z1xVSj3ya08HFtLUlX1R5VJy9UPGSw0w2404MbuPH3VZjmaztny1m0aalChsxI6I8RlthhsYShtOEgUcy0pSeB8aibNcS7GaEhQ7xQGcdM1YWE4869bHeLRuHjZKTWdS41FPGQaITGz50Q2MIzkU6gbugq1wZbjqxjrT6I/QU62nFEJSCRn76Dy3HAPSn0J8K5nnrzXpKsfCpQcSnH3082aaG3GacRjFAUkU4PupkOpHiK9CQ2P4hQPoURTgPFCGU2MYOfhXRJQR40GZbzgDNMlW0ZA/9ahVaicT9RtJAodzUMvHCUiqfNX9d9sp5wJfKQ60heOgWkKx99Z52l3F+Rd49vLi0sMtd5tzgKUrx+QGPnUwu/zsn2gKrerFLmtImPe2tv2SrxAzVOXLuuoXYIiLxtHRhGeiKbe7tf8AxUAc1Gmz2iS6oOxWkAc5AxxRMGMhzKm3MEHx8a8zmBGWFrQSPOsEZLRPEvXtipMcwFc0Pb0NPvFC1pCcoRuPBrxbY4tbfcK3hBT7AJztP6VNQrw060GlDGTg58aJeZizm3CkpHGDzyOKm2a9o1aXNcVKzuICxw4lgJL4QV9PMU8iHDjYXKkneefjQTyBHUGm9ynQBhSqlbfBjpT3shQcd8SroKqldEmmbfAnklKXDn+avRi262gYQMnzpy5XRmO2UxEha+mEjpUAuJMnud67lAPn4VEJ/wDFrtc+C8+lopBIPHHFSk21xC+3IVhK846fWqsW1qNBUhZX+0T5mpxd8Zn/APhkkb/ApPINTHtXkifcJUOOMICkZ46VJsX6UpHDr4x4A9KpbepHY7xjSkpVg43HjmpyA6624FIUlTTnXB/tVlbWxzuGW1a5I5Xax3p115LMhwrQseypXUGpxU5llJUpxKcdeaorDrbbiQlRO44Cajbz2hR9OTFRlaZdWkf77rwSlz3jg/nXo4c3fDz8mKay0hN9iJVjv0E+GOafTeGyAQlah7hWSudtCA2vuLJEbWU/sypzdz7+OlADtgvS9ye5tu9XCQhknaa0cqtNvZuXpCNyG1df4jjFO+kyFfVSjHhk5rDmu17UYBQHIiD04i5INOJ1trm4tAx5NwUhasAsxkpGfIHFSabo0mW4nO7/AO1FdMd/IWp50Y8zgVgkufq2U+gS7jPSFj6zr/dpGPPHFPx4t5fDyZFzS42tG5SfTFe1jz91EabfKvlnhALmXSC3x1W6D+QqNe7StHRVbVXuM4ryabUv+wrGGNJz55cWhcVgBRSAvLm73hWOlHx9AXZxSw7cYrIT4oaJz/amzTTX+1/TLRAZEyR/2MhI/M0M520WxKiEWqYoeZWhJ+6s2Z0xCDTrrt3nyENhRU4xDUlCcdcqPhXhWn7RwU3CY6kjIUCgfkTxQFrUEDJoVx4nxGKbW94EjI5xQrr5I4P3V5ulp1x48jPzzQj+2Q2ptfKFDBB8a8rdPOcmmFP7VYzkVOkxEopmKIU7G8YxuAPlUq+4y42EuoCkjmoO+FwPtPpJCEjaa8sy31N4IJSf4qzZK6l62DJNq8pF6DEcTtYWAvPT/JrgtTzaf2LhKSMEHxFMKtslQDjKyNw5FdbfmsKAWlRSOMVwuEOuvk7nEEL8CB0xXFOlasuPLxjIAPQV7TdNylJdQQMePPNN7GnicK5x0ojR9qVDiYEZkvOHqVCvLzF0nEbU9yn/AI8UytC7eQ82sZHPTOadb1UhTOSy4HAcYzwaan6O7Rv1AvHtOq3eJzUha2Gbc6hW9KnR4qPNRq7/ACn2jloNg+NO22KZb3eKc3EeVRO/tMrW+Ldfgpt5lKXQOHUjkVEIkS9NSEsvFS2M+yrqMUU3HEFlW3gnqa6xOZUwWJiUvJWeivKprfXEqb4fuo2LMTIdJbWQnqVZ4FHP3JltkMSW2ZTSvrIdTuFVC5wFw3W5DIWuC8AgrB+qR0ChU5bLQ7KYSEPqTyCAo5GasjH/ALVlROWI/jeHVabtR72Tb4zDTWAp+OpOcoBzlJOcc1DoQy9LRJihPcubVtpSEhJ69cdMYq0ems2mNKLzjaXVIKdh/hPiMeNVZmI/dktsyAjumk5AbIQXOuPZ8q39Na01/kx561if4paNFhzpPpC3Stxf7RTTfBHgOfMnnipVVrZjKSqIuShaTuAKlKB88+Wag2LRIjLYktvON7Ee0Sv2QfIZotVwiriOPpbaEtKgFqYUTtBHUjPWtLOZRbBcXERlRnG2i4VqBx7HmTu5Of8AFSsmwyg80WHW8Kb2FLyNwO3oeOM1IWtERERTrrz0t/aE/W3qSny4NdVqOMGnWkhaFJyMJTlWPIA49qukItFvkRoKVSZmxlJSSHApQHOcoHvPnRErUk6UxIKSnudnshtQHs/8j1Hw4r0uQ7coqFNKQywtfgtKivnkk+HPgK63HWl5xvuULJQUL2JSnYMnBTnAUrp165oGWZryrcy0t4SkLOO7bcASE8YGDzjHnxXFXCK3gKtjCzjOdm/Huzig191GcUptwMbVBOCggnH8OP4cn8ulL00nhp1aEgkYW6PPw5HFBELc4IApkuCmHJSQoJKwCelMyJqWkqJScjwA5rzmiKn1lWODx76HcXnnjivKnysAbTk9AabW7tQFHAz0zUOtGLm2XojgT1xkULY56BF7pQyUHOCOcUY89/MNoI6mq0p5yBcXFtnAycZ8RXN690NOC3bPK4MXVtStmCnPjRDsxptO7GR54qBKw42h5sAgjwopl/LexxPA86yzGm+siu/iyyRjCqaXFbbw4hwg5ximkNsIOQsA/GuynwE/WJOPCoSclftG0o7wHFeI8NCmuidw/Oo8FZVuOeaLYecaVnaT7qn050dbWN5YW2Ske6pCNMZt5yhGAeTgUwy73qslA5616XEylRS5nPQEc1OtuZnQxM1V0dCdxQ2OgweakU2xgBK1ryU9AKqSJMqDIO1bhx1BOatdqukOcySsobcTwoE45pakxzCK5Y9HkzUR2XEKQFMFOFIUMg1KWtxhosqZJRuA9gnjPuoJyI282FJxtPl0pruTFdU8VchOBk8Cua2mrm+Ot3dZwUszI94yGkrUG5BJxgY4+R/xUJFWJSn3HHlurSAB3I37h5gGrLHubjjPcuoLyDySoZGfnRmyNJaDeO6z4tgJPwrbi6usRqYYsnSW3uFW9FadjLZVOkuMoIUkORSFE/fggU8w0mMWww24lJyncEBsp+I8fjVjTpiMFBanXic7gQo08LDCzyklPJ2+Bz5+daozxPpl8Ux7Q70GEpGQJDihggd6Wxnz4604Nj6Sly3tK29CpRURx/ap6NZIrIO0uFKuoKuP/SihDaS2kbBgDGM1HnPGqC9P3Z13vY81uOhQG1tO72RRca33pA7mVNKmwc72yd6/vq0pYQklQGDivLjCVAckYOeKeaTxqm7YJynW3RKXuSRtKsYx5Gup0u6vKltsrJPBOc4+VW3uGnkhLiQ4AQQFDPIpzux51HmlPjhgjd3afTueRyrjA6j4eVEO3JrCUlzaAAOeeBVeVL7twbgcDjp5U4++26kFIrLPdDdFaSnG5Tb7iS3JSlO72goeHuo0lhLSCleEIySeuD51T+o4Jpv0x1hXsuFI8vOpjaJxx9LqlkPApQ42DgFJUnOTjGeahtQ272e/Q4lakj2iD1H/APTUaL2VgB5IUAc0+u8h0lakqPz/AL11uURSY52AhXJ2G7jJ2eRqZauBkHpgGq+tSXXFkAAeVe2HVNL4OBXF6RPK+t5hYkxyvJ7wAHzohHcsoKnHEkjjrVaVPfKsd4ceWaeZWFDc4cg+FV+P9d+RMOXFtX1PlXWZpWc5OBUX6QnGEtk++lHeeec2J9n4VHYd/wBLTHmJQncCkg1JQi297ajx0IqsxmFIx3jg+Ao305DSNqMk+41xMa9O/ftZl+iNtk7E4Phiq7co0d0KU2nKepTmmpEp0x9zhI8ua82+LPuZLcNnf4FROAPnVldqMlYj0hoWq7hZpCmW3VrZCs92s5FW6PqVN0ZQtxfdowN2fA1Enstv090uF6E0PeoqP5CrBbOy24x2drs5nBABCWz/AJq69KWhnrltWUzDQsx23Eq/YqGUnzo9a0BsONKJx1+NN23RD0YAOSHnkgYABwPuqZNvZjt7XEAHp1rN4V09Vw8sPqlQsox3ieBu86IjpWUJ7wBK8cgdAa5HYZZB2giiUJBx1Aq+ldM+Se7k42OPOvXGORikAOMeFJXQDPjVqt0jjivO0fGvKioDHjXUE4BV18aD1sHhSGQKW4ClkUGJy4zKk4LaeDULPiMocCUoA9rwpUq5WVCutJaUtKRwKGS0lSxmlSrrSysmVtpK8Y4ogx2wnOOaVKol0DkJ7tfskjNdHtN7j1pUqOiQopVmvSXlYxwPlSpVEpOtPLPG7jipKEgALOTnzpUqru6qLS0FAZUrn30VGjNgA4z8aVKqls+g9/eU20EpwBzV/wCzphv1Aw7tBUoEnPxpUqtj0x5Fv79aUnBxjypKfcCc7jSpUZw4nyFObd+Bk9BTgcU5yo5NKlUyPY4RTrKipsE0qVTDuDzajnFOeIpUq7hxLtcPBFKlXQ6QMZxTQSBSpUlD/9k=" alt="An orange cat in a harness, hunched over, with the words posture check">
+            <h3>Hunched over a 4GB laptop for 8 hours?</h3>
+            <p>Fanless laptop on your thighs, screen too low, tab 3 loading. Your spine called. It also wants to talk.</p>
+            <a class="btn" href="#fix">Fix my posture (it won’t)</a>
+            <span class="fine">*Side effects: ramen neck, tiny-laptop back, existential dread.</span>
+        </div>
+
         <h2>It’s not just me: the receipts</h2>
         <p>Real reporting backs this up. Short summaries below, links go to the full stories. (I aint making shi up)</p>
         <div class="news">
@@ -943,7 +1224,7 @@
             </a>
         </div>
 
-        <div class="ad blue"><small>AD</small><button class="x" aria-label="Close ad"
+        <div class="ad blue" data-ad="guard"><small>AD</small><button class="x" aria-label="Close ad"
                 onclick="this.closest('.ad').remove()">×</button>
             <h3>GUARD THE STUDENTS™ (from having privacy)</h3>
             <p>Gaggle. GoGuardian. Beacon. Pick your flavor of “safety.” Now monitoring students <b>24/7</b>, because 8
@@ -996,4 +1277,80 @@
                 Genre Translation (Paper 3)</p>
         </div>
     </footer>
+
+    <div id="bsk" role="dialog" aria-label="Biscuit settings" hidden>
+        <h4>🍪 We use biscuits</h4>
+        <p>Yes, we collect data. Specifically: the fact that you’re here. But relax, we’re not <i>those</i> companies
+            that collect your data and then do stuff with it. We just know you’re here to read this. That’s the whole
+            file.</p>
+        <div id="bset">
+            <label><span>Essential biscuits<small>Plain digestives. Hold the page together.</small></span><input
+                    type="checkbox" checked disabled></label>
+            <label><span>Chocolate chip biscuits<small>Knows you’re here.</small></span><input
+                    type="checkbox"></label>
+            <label><span>Custard cream biscuits<small>Knows you’re still here.</small></span><input
+                    type="checkbox"></label>
+            <label><span>Shortbread biscuits<small>Knows nothing. Is just a biscuit.</small></span><input
+                    type="checkbox"></label>
+        </div>
+        <div class="brow">
+            <button class="bbtn pri" id="bacc">Accept all biscuits</button>
+            <button class="bbtn" id="brej">Reject all (we’ll know you tried)</button>
+            <button class="bbtn" id="bsetbtn">Biscuit settings</button>
+            <button class="bbtn pri" id="bsave" style="display:none">Save my biscuits</button>
+        </div>
+    </div>
+
+    <div id="ntc" role="dialog" aria-modal="true" aria-label="Notice" hidden>
+        <div class="ntcbox">
+            <span class="adl">AD</span>
+            <button class="ntcx" id="ntcx" aria-label="Close notice">×</button>
+            <div class="top">NOTICE</div>
+            <div class="body">Thank you for noticing this notice. Your noticing of this notice has been noticed.
+                <button class="ok" id="ntcok">I noticed</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var b = document.getElementById('bsk'), n = document.getElementById('ntc'),
+                s = document.getElementById('bset'), t = document.getElementById('bsetbtn'),
+                sv = document.getElementById('bsave');
+            b.hidden = false;
+            function hideB() { b.hidden = true; }
+            document.getElementById('bacc').onclick = hideB;
+            document.getElementById('brej').onclick = hideB;
+            sv.onclick = hideB;
+            t.onclick = function () {
+                var open = s.style.display === 'block';
+                s.style.display = open ? 'none' : 'block';
+                sv.style.display = open ? 'none' : '';
+                t.textContent = open ? 'Biscuit settings' : 'Hide settings';
+            };
+            function closeN() { n.hidden = true; document.body.style.overflow = ''; }
+            setTimeout(function () {
+                n.hidden = false;
+                document.body.style.overflow = 'hidden';
+                document.getElementById('ntcx').focus();
+            }, 2000);
+            document.getElementById('ntcx').onclick = closeN;
+            document.getElementById('ntcok').onclick = closeN;
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !n.hidden) closeN();
+            });
+        })();
+    </script>
+
+    <script>
+        // clicking any ad opens mock-ad.html (a real page in the same folder) for that ad
+        document.addEventListener('click', function (e) {
+            var ad = e.target.closest ? e.target.closest('.ad') : null;
+            if (!ad || e.target.closest('.x')) return;
+            e.preventDefault();
+            var url = 'mock-ad.html?ad=' + encodeURIComponent(ad.getAttribute('data-ad') || '');
+            var w = window.open(url, '_blank');
+            if (!w) location.href = url;
+        });
+    </script>
 </html>
